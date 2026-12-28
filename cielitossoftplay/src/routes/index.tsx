@@ -80,17 +80,30 @@ const EN: Translations = {
   pkg: {
     standard: {
       name: "Standard Package",
-      features: ["Soft play mats & fencing", "Ball pit with balls", "Soft blocks & climbers"],
+      features: [
+        "Soft play mats & fencing included",
+        "Ball pit with balls",
+        "OR",
+        "Soft blocks & climbers",
+      ],
       cta: "Book Standard",
     },
     gold: {
       name: "Gold Package",
-      features: ["Everything in Standard", "Small white bounce house", "Animal hoppers"],
+      features: [
+        "Soft play mats & fencing",
+        "Ball pit with balls",
+        "Soft blocks & climbers",
+      ],
       cta: "Book Gold",
     },
     premium: {
       name: "Premium Package",
-      features: ["Everything in Gold", "Large slide with ball pit", "Custom vinyl decals"],
+      features: [
+        "Ball pit with balls",
+        "6x6 bounce house",
+        "Soft blocks & climbers",
+      ],
       cta: "Book Premium",
     },
   },
@@ -131,17 +144,30 @@ const ES: Translations = {
   pkg: {
     standard: {
       name: "Paquete Estándar",
-      features: ["Tapetes de juego suave y vallas", "Piscina de pelotas con pelotas", "Bloques suaves y trepadores"],
+      features: [
+        "Tapetes de juego suave y vallas incluidos",
+        "Piscina de pelotas con pelotas",
+        "O",
+        "Bloques suaves y trepadores",
+      ],
       cta: "Reservar Estándar",
     },
     gold: {
       name: "Paquete Oro",
-      features: ["Todo lo del Estándar", "Casa inflable blanca pequeña", "Saltadores de animales"],
+      features: [
+        "Tapetes de juego suave y vallas",
+        "Piscina de pelotas con pelotas",
+        "Bloques suaves y trepadores",
+      ],
       cta: "Reservar Oro",
     },
     premium: {
       name: "Paquete Premium",
-      features: ["Todo lo del Oro", "Tobogán grande con piscina de pelotas", "Calcomanías de vinilo personalizadas"],
+      features: [
+        "Piscina de pelotas con pelotas",
+        "Casa inflable de 6x6",
+        "Bloques suaves y trepadores",
+      ],
       cta: "Reservar Premium",
     },
   },
@@ -194,52 +220,52 @@ function Index() {
             Cielito Soft Play
           </a>
           <div className="hidden md:flex space-x-2 items-center font-label text-sm uppercase">
-  {[
-    { label: t.nav.packages, href: "#packages" },
-    { label: t.nav.about, href: "#about" },
-    { label: t.nav.rules, href: "#rules" },
-  ].map((l) => (
-    <a
-      key={l.href}
-      href={l.href}
-      className="rounded-full px-4 py-2 transition-colors hover:opacity-80"
-      style={{ color: onSurfaceVariant }}
-    >
-      {l.label}
-    </a>
-  ))}
-  
-  {/* Language toggle */}
-  <button
-    onClick={toggleLang}
-    className="rounded-full px-3 py-2 text-xs transition-colors hover:opacity-80 border"
-    style={{ color: onSurfaceVariant, borderColor: primaryContainer }}
-    aria-label="Toggle language"
-  >
-    {lang === "en" ? "ES" : "EN"}
-  </button>
+            {[
+              { label: t.nav.packages, href: "#packages" },
+              { label: t.nav.about, href: "#about" },
+              { label: t.nav.rules, href: "#rules" },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="rounded-full px-4 py-2 transition-colors hover:opacity-80"
+                style={{ color: onSurfaceVariant }}
+              >
+                {l.label}
+              </a>
+            ))}
 
-  {/* Book Now button */}
-  <a
-    href={BOOKING_URL}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="rounded-full px-6 py-2 transition-opacity hover:opacity-90"
-    style={{ background: primary, color: "#fff" }}
-  >
-    {t.nav.bookNow}
-  </a>
-</div>
-{/* Mobile language toggle */}
-<button
-  onClick={toggleLang}
-  className="md:hidden rounded-full px-3 py-1.5 text-xs transition-colors hover:opacity-80 border"
-  style={{ color: onSurfaceVariant, borderColor: primaryContainer }}
-  aria-label="Toggle language"
->
-  {lang === "en" ? "ES" : "EN"}
-</button>
-</div>
+            {/* Language toggle */}
+            <button
+              onClick={toggleLang}
+              className="rounded-full px-3 py-2 text-xs transition-colors hover:opacity-80 border"
+              style={{ color: onSurfaceVariant, borderColor: primaryContainer }}
+              aria-label="Toggle language"
+            >
+              {lang === "en" ? "ES" : "EN"}
+            </button>
+
+            {/* Book Now button */}
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full px-6 py-2 transition-opacity hover:opacity-90"
+              style={{ background: primary, color: "#fff" }}
+            >
+              {t.nav.bookNow}
+            </a>
+          </div>
+          {/* Mobile language toggle */}
+          <button
+            onClick={toggleLang}
+            className="md:hidden rounded-full px-3 py-1.5 text-xs transition-colors hover:opacity-80 border"
+            style={{ color: onSurfaceVariant, borderColor: primaryContainer }}
+            aria-label="Toggle language"
+          >
+            {lang === "en" ? "ES" : "EN"}
+          </button>
+        </div>
       </nav>
 
       <main>
@@ -266,24 +292,24 @@ function Index() {
             <p className="max-w-2xl mx-auto mb-10 text-lg leading-relaxed" style={{ color: onSurfaceVariant }}>
               {t.hero.subtitle}
             </p>
-    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-<a
-href={BOOKING_URL}
-target="_blank"
-rel="noopener noreferrer"
-className="font-label text-sm px-8 py-4 rounded-full uppercase tracking-wider transition-opacity hover:opacity-90"
-style={{ background: primary, color: "#fff" }}
->
-{t.hero.bookBtn}
-</a>
-<a
-href="#packages"
-className="font-label text-sm px-8 py-4 rounded-full uppercase tracking-wider border transition-colors"
-style={{ borderColor: primary, color: primary }}
->
-{t.hero.viewBtn}
-</a>
-</div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-sm px-8 py-4 rounded-full uppercase tracking-wider transition-opacity hover:opacity-90"
+                style={{ background: primary, color: "#fff" }}
+              >
+                {t.hero.bookBtn}
+              </a>
+              <a
+                href="#packages"
+                className="font-label text-sm px-8 py-4 rounded-full uppercase tracking-wider border transition-colors"
+                style={{ borderColor: primary, color: primary }}
+              >
+                {t.hero.viewBtn}
+              </a>
+            </div>
           </div>
         </section>
 
@@ -334,12 +360,22 @@ style={{ borderColor: primary, color: primary }}
                   <h3 className={`font-display text-2xl mb-2 relative z-10 ${p.featured ? "mt-4" : ""}`} style={{ color: primary }}>{p.name}</h3>
                   <div className="font-display text-3xl mb-6 relative z-10" style={{ color: onSurface }}>{p.price}</div>
                   <ul className="space-y-3 mb-8 flex-grow relative z-10" style={{ color: onSurfaceVariant }}>
-                    {p.features.map((f) => (
-                      <li key={f} className="flex items-start">
-                        <span className="material-symbols-outlined mr-2 mt-0.5" style={{ color: primary, fontSize: 20 }}>check_circle</span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
+                    {p.features.map((f) =>
+                      f === "OR" || f === "O" ? (
+                        <li
+                          key={f}
+                          className="font-label text-xs uppercase tracking-widest pl-7 opacity-75"
+                          style={{ color: primary }}
+                        >
+                          — {f} —
+                        </li>
+                      ) : (
+                        <li key={f} className="flex items-start">
+                          <span className="material-symbols-outlined mr-2 mt-0.5" style={{ color: primary, fontSize: 20 }}>check_circle</span>
+                          <span>{f}</span>
+                        </li>
+                      )
+                    )}
                   </ul>
                   <a
                     href={BOOKING_URL}
